@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🌈 Pro To-Do (Neon)</title>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Chart.js (ฟรี) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🌈 Pro To-Do</h1>
+      <button id="toggleTheme" title="Toggle Theme">🌙</button>
+</div>
+
+    <!-- Quote of the Day -->
+    <div class="quote" id="quote"></div>
+
+    <!-- Input Row -->
+    <div class="input-row">
+      <input type="text" id="taskInput" placeholder="Add your new task..." />
+      <select id="priority">
+        <option value="medium">Priority: Medium</option>
+        <option value="high">Priority: High</option>
+        <option value="low">Priority: Low</option>
+      </select>
+      <input type="date" id="dueDate"/>
+      <button id="addBtn">Add</button>
+    </div>
+
+    <!-- Filter / Sort / Search -->
+    <div class="toolbar">
+      <div class="filters">
+        <select id="statusFilter">
+          <option value="all">All</option>
+          <option value="active">Active only</option>
+          <option value="done">Done only</option>
+        </select>
+        <select id="prioFilter">
+          <option value="all">All priorities</option>
+          <option value="high">High</option>
+          <option value="medium">Medium</option>
+          <option value="low">Low</option>
+        </select>
+        <select id="sortBy">
+          <option value="created_desc">Sort: Newest</option>
+          <option value="created_asc">Sort: Oldest</option>
+          <option value="due_asc">Sort: Due date ↑</option>
+          <option value="due_desc">Sort: Due date ↓</option>
+          <option value="priority">Sort: Priority</option>
+          <option value="status">Sort: Status</option>
+        </select>
+      </div>
+      <input id="search" type="text" placeholder="Search task..." />
+    </div>
+
+    <!-- Lists -->
+    <div class="lists">
+      <div class="list-col">
+        <h3>🕓 Pending</h3>
+        <ul id="taskListPending"></ul>
+      </div>
+      <div class="list-col">
+        <h3>✅ Done</h3>
+        <ul id="taskListDone"></ul>
+      </div>
+    </div>
+
+    <!-- Summary & actions -->
+    <div class="summary">
+      <div class="counts">
+        Total: <span id="totalTasks">0</span> |
+        Done: <span id="completedTasks">0</span>
+      </div>
+      <div class="progress">
+        <div id="progressBar"></div>
+      </div>
+      <div class="actions">
+        <button id="exportTxt">Export .txt</button>
+        <button id="exportJson">Export .json</button>
+        <button id="clearDone">Clear Done</button>
+      </div>
+    </div>
+
+    <!-- Analytics -->
+    <div class="chart-wrap">
+      <h3>📈 Progress (last 7 days)</h3>
+      <canvas id="progressChart" height="200"></canvas>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
